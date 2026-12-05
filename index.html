@@ -54,7 +54,7 @@ header .btn{padding:9px 18px;font-size:14px}
 .hero .veh{position:relative;margin-top:34px;width:min(760px,92vw);will-change:transform;filter:drop-shadow(0 30px 40px #0009)}
 .hero .veh img{display:block;width:100%}
 /* ride scene */
-.ride{height:340vh;position:relative}
+.ride{height:230vh;position:relative}
 .ride .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-items:end}
 .ride .bgx{position:absolute;top:-25%;bottom:-25%;left:-100%;right:-100%;background:repeating-linear-gradient(0deg,transparent 0 40px,#ffd9001c 40px 48px);will-change:transform}
 .ride .road{position:absolute;left:0;right:0;bottom:16svh;height:3px;background:linear-gradient(90deg,#0000,var(--a),#0000)}
@@ -133,7 +133,7 @@ footer small{display:block;max-width:70ch;margin:14px auto 0;font-weight:600;fon
   .scene:nth-child(even) .gal{order:0}
   footer{padding-bottom:220px}
   #ck{right:14px;bottom:84px}
-  .ride{height:260vh}
+  .ride{height:190vh}
   .ride .veh{width:94vw}
 }
 @media(prefers-reduced-motion:reduce){
@@ -251,8 +251,8 @@ function frame(){
   var r=ride.getBoundingClientRect(),total=ride.offsetHeight-vh;
   var p=clamp(-r.top/total,0,1);
   var vw=innerWidth,w=veh.offsetWidth;
-  var span=vw+w*1.5;
-  var x=DIR>0?(-w*0.75+p*span):(vw+w*0.75-p*span);
+  var span=vw;
+  var x=DIR>0?(-w*0.55+p*span):(vw-w*0.45-p*span);
   veh.style.transform='translate3d('+x+'px,0,0)';
   var dist=p*span;
   var rf=parseFloat(veh.dataset.rf)*w,rr=parseFloat(veh.dataset.rr)*w;
