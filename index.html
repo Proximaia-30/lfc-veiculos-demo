@@ -130,6 +130,7 @@ footer small{display:block;max-width:70ch;margin:14px auto 0;font-weight:600;fon
   .scene:nth-child(even) .gal{order:0}
   footer{padding-bottom:220px}
   #ck{right:14px;bottom:84px}
+  .ride{height:260vh}
   .ride .veh{width:94vw}
 }
 @media(prefers-reduced-motion:reduce){
@@ -251,8 +252,8 @@ function frame(){
   var r=ride.getBoundingClientRect(),total=ride.offsetHeight-vh;
   var p=clamp(-r.top/total,0,1);
   var vw=innerWidth,w=veh.offsetWidth;
-  var span=vw+w*2.1;
-  var x=DIR>0?(-w*1.05+p*span):(vw+w*1.05-p*span);
+  var span=vw+w*1.5;
+  var x=DIR>0?(-w*0.75+p*span):(vw+w*0.75-p*span);
   veh.style.transform='translateX('+x+'px) rotate('+((-4+p*8)*DIR)+'deg)';
   var dist=p*span;
   var rf=parseFloat(veh.dataset.rf)*w,rr=parseFloat(veh.dataset.rr)*w;
