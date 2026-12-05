@@ -55,7 +55,7 @@ header .btn{padding:9px 18px;font-size:14px}
 /* ride scene */
 .ride{height:340vh;position:relative}
 .ride .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-items:end}
-.ride .bgx{position:absolute;inset:-25%;background:repeating-linear-gradient(0deg,transparent 0 40px,#ffd9001c 40px 48px);will-change:transform}
+.ride .bgx{position:absolute;top:-25%;bottom:-25%;left:-100%;right:-100%;background:repeating-linear-gradient(0deg,transparent 0 40px,#ffd9001c 40px 48px);will-change:transform}
 .ride .road{position:absolute;left:0;right:0;bottom:16svh;height:3px;background:linear-gradient(90deg,#0000,var(--a),#0000)}
 .ride .txt{position:absolute;top:11svh;left:0;right:0;text-align:center;padding:0 6vw}
 .ride .txt h2{font-size:clamp(26px,5vw,52px);text-transform:uppercase;}
@@ -257,7 +257,7 @@ function frame(){
   var rf=parseFloat(veh.dataset.rf)*w,rr=parseFloat(veh.dataset.rr)*w;
   if(wf){wf.style.transform='rotate('+(DIR*dist/rf*57.2958)+'deg)';
   wr.style.transform='rotate('+(DIR*dist/rr*57.2958)+'deg)'}else{veh.style.transform+=' translateY('+(Math.sin(dist/70)*2.5)+'px)'}
-  rb.style.transform='translateX('+(-p*60*DIR)+'%)';
+  rb.style.transform='translateX('+(-p*25*DIR)+'%)';
   gals.forEach(function(g){var b=g.getBoundingClientRect();
    var pr=clamp((vh-b.top)/(vh+b.height),0,1);
    g.style.transform='translateX('+((pr-.5)*-70)+'px) rotate('+((pr-.5)*2.2)+'deg)'});
