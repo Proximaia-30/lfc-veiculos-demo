@@ -170,9 +170,7 @@ footer small{display:block;max-width:70ch;margin:14px auto 0;font-weight:600;fon
   <div class="road" aria-hidden="true"></div>
   <div class="veh" id="veh" data-dir="1" data-rf="0.0007" data-rr="0.0007">
    <div class="stack">
-    <img class="ly frame" src="img/ride-frame.webp" alt="Jeep Renegade Longitude 2023 branco" width="1448" height="1086">
-    
-   </div>
+    <img class="ly frame" src="img/ride-frame.webp" alt="Jeep Renegade Longitude 2023 branco" width="1448" height="1086"><span class="tag ride-tag">imagem ilustrativa</span></div>
   </div>
   <div class="spec"><div><b>1.3</b>Turbo T270</div><div><b>Automático</b>6 marchas</div><div><b>2023</b>Longitude</div></div>
  </div>
@@ -249,17 +247,17 @@ function frame(){
  var y=scrollY,vh=innerHeight;
  if(!red){
   heroB.style.transform='translateY('+(y*.22)+'px)';
-  hv.style.transform='translateY('+(y*-.06)+'px) rotate('+(y*.004*DIR)+'deg)';
+  hv.style.transform='translateY('+(y*-.06)+'px)';
   var r=ride.getBoundingClientRect(),total=ride.offsetHeight-vh;
   var p=clamp(-r.top/total,0,1);
   var vw=innerWidth,w=veh.offsetWidth;
   var span=vw+w*1.5;
   var x=DIR>0?(-w*0.75+p*span):(vw+w*0.75-p*span);
-  veh.style.transform='translateX('+x+'px) rotate('+((-4+p*8)*DIR)+'deg)';
+  veh.style.transform='translate3d('+x+'px,0,0)';
   var dist=p*span;
   var rf=parseFloat(veh.dataset.rf)*w,rr=parseFloat(veh.dataset.rr)*w;
   if(wf){wf.style.transform='rotate('+(DIR*dist/rf*57.2958)+'deg)';
-  wr.style.transform='rotate('+(DIR*dist/rr*57.2958)+'deg)'}else{veh.style.transform+=' translateY('+(Math.sin(dist/70)*2.5)+'px)'}
+  wr.style.transform='rotate('+(DIR*dist/rr*57.2958)+'deg)'}
   rb.style.transform='translateX('+(-p*25*DIR)+'%)';
   gals.forEach(function(g){var b=g.getBoundingClientRect();
    var pr=clamp((vh-b.top)/(vh+b.height),0,1);
